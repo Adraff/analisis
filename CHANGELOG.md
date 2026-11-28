@@ -2,6 +2,12 @@
 
 Todas las versiones de la skill `/analisis`. Cada una se publica también como release en GitHub.
 
+## [1.0.1] — 2026-11-27
+
+### Cambios
+- El repositorio pasó a llamarse `Adraff/analisis` (antes `Adraff/skill-analisis`). Se actualizaron los links del README y las instrucciones de instalación. Los links anteriores redirigen al nuevo.
+- La skill no cambia.
+
 ## [1.0.0] — 2026-11-27
 
 Primera versión pública.

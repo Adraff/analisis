@@ -14,7 +14,7 @@ Tú solo describes la idea. La skill investiga en internet con varios agentes es
 
 Pega esto en el chat de Claude Code:
 
-> Instala la skill de este repositorio: https://github.com/Adraff/skill-analisis
+> Instala la skill de este repositorio: https://github.com/Adraff/analisis
 
 Claude sigue las instrucciones de la sección de abajo.
 
@@ -28,9 +28,9 @@ Claude sigue las instrucciones de la sección de abajo.
 
 1. **Descarga el repositorio** en una carpeta temporal (no dentro del proyecto del usuario):
    ```bash
-   git clone --depth 1 https://github.com/Adraff/skill-analisis.git <carpeta-temporal>/skill-analisis
+   git clone --depth 1 https://github.com/Adraff/analisis.git <carpeta-temporal>/analisis
    ```
-   Si `git` no está disponible, descarga y descomprime `https://github.com/Adraff/skill-analisis/archive/refs/heads/main.zip`.
+   Si `git` no está disponible, descarga y descomprime `https://github.com/Adraff/analisis/archive/refs/heads/main.zip`.
 
 2. **Elige dónde instalarla.** Por defecto, para el usuario (en todos sus proyectos):
    - macOS / Linux: `~/.claude/skills/analisis/`
@@ -106,7 +106,7 @@ Se basa en marcos usados en consultoría: estudio de viabilidad TELOS, la decisi
 
 ## Versiones
 
-Cada versión se publica como un [release](https://github.com/Adraff/skill-analisis/releases) con la lista de cambios. El historial completo está en [CHANGELOG.md](CHANGELOG.md). Para actualizar, vuelve a pedirle a Claude que instale la skill desde este repositorio.
+Cada versión se publica como un [release](https://github.com/Adraff/analisis/releases) con la lista de cambios. El historial completo está en [CHANGELOG.md](CHANGELOG.md). Para actualizar, vuelve a pedirle a Claude que instale la skill desde este repositorio.
 
 ## Licencia
 
