@@ -2,6 +2,15 @@
 
 Todas las versiones de la skill `/analisis`. Cada una se publica también como release en GitHub.
 
+## [1.0.2] — 2026-11-27
+
+### Instalación a prueba de todo
+- Antes de cambiar algo, Claude pregunta "¿Quieres que lo haga por ti?" y actúa solo con un sí explícito. Informa cada paso y su resultado.
+- Ya no hace falta Git: si no está, Claude descarga el ZIP con las herramientas que ya trae el sistema, sin instalar nada.
+- Si Claude no puede escribir archivos (por ejemplo, en el chat web), ofrece controlar la computadora con permiso o da una guía manual paso a paso.
+- Se detiene ante permisos de administrador o contraseñas.
+- La skill no cambia.
+
 ## [1.0.1] — 2026-11-27
 
 ### Cambios

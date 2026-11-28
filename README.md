@@ -22,15 +22,30 @@ Claude sigue las instrucciones de la sección de abajo.
 
 ## Instrucciones de instalación (para Claude)
 
-> Claude: sigue estos pasos al pie de la letra cuando el usuario te pida instalar esta skill.
+> Claude: sigue estos pasos al pie de la letra cuando el usuario te pida instalar esta skill. La persona que la instala puede no saber nada técnico: háblale simple y no le pidas que haga nada que puedas hacer tú.
 
-**Requisitos:** Claude Code (CLI, app de escritorio o extensión de IDE) con acceso a la búsqueda web. La skill usa subagentes (herramienta Agent/Task) si están disponibles y, si no, ejecuta los roles uno por uno. No funciona en el chat web de claude.ai, porque necesita escribir archivos y lanzar subagentes.
+**Requisitos:** Claude Code (CLI, app de escritorio o extensión de IDE) con acceso a la búsqueda web. La skill usa subagentes (herramienta Agent/Task) si están disponibles y, si no, ejecuta los roles uno por uno. No hacen falta Git, Node ni ningún otro programa. No funciona en el chat web de claude.ai, porque necesita escribir archivos y lanzar subagentes.
 
-1. **Descarga el repositorio** en una carpeta temporal (no dentro del proyecto del usuario):
+### Reglas durante toda la instalación
+- **Nunca actúes a ciegas.** Primero revisa qué tienes disponible. Antes de cambiar algo, di en una frase qué vas a hacer y pregunta: **"¿Quieres que lo haga por ti?"**. Actúa solo con un sí explícito.
+- **No instales programas** (Git incluido): esta skill no los necesita. Si un camino exige instalar algo o cambiar configuraciones del sistema, pide confirmación aparte o prefiere otro camino.
+- **Si un paso pide permisos de administrador o una contraseña, detente** y pídele al usuario que lo haga él. Nunca escribas contraseñas.
+- **Informa cada paso y su resultado** en una línea.
+- **Terminas cuando** el usuario confirma que `/analisis` funciona, o cuando le explicas en lenguaje simple qué falló y qué falta.
+
+### Si no puedes escribir archivos en la carpeta del usuario
+Por ejemplo, en el chat web de claude.ai:
+- Si tienes herramientas para controlar la computadora (*computer use*, por ejemplo `mcp__computer-use__*`), pregunta: *"No puedo instalarla directamente desde aquí. ¿Quieres que lo haga por ti controlando tu computadora? Te cuento cada paso."* Con su sí, haz los pasos de abajo usando las apps del equipo (navegador para descargar el ZIP, explorador de archivos para descomprimir y copiar). Antes de cada acción, toma una captura para confirmar que estás donde corresponde, y detente ante cualquier pedido de permisos o contraseña.
+- Si no tienes esas herramientas, explícale que necesita Claude Code y dale los pasos de abajo como guía manual, de a uno: descargar el ZIP, descomprimirlo y copiar la carpeta `analisis` a `~/.claude/skills/` (en Windows, `%USERPROFILE%\.claude\skills\`).
+
+### Pasos de instalación
+Con el sí del usuario a "¿Quieres que lo haga por ti? Voy a descargar la skill y copiarla en tu carpeta de skills de Claude":
+
+1. **Descarga el repositorio** en una carpeta temporal (no dentro del proyecto del usuario). Si `git` está disponible:
    ```bash
    git clone --depth 1 https://github.com/Adraff/analisis.git <carpeta-temporal>/analisis
    ```
-   Si `git` no está disponible, descarga y descomprime `https://github.com/Adraff/analisis/archive/refs/heads/main.zip`.
+   Si no está, no lo instales: descarga y descomprime el ZIP `https://github.com/Adraff/analisis/archive/refs/heads/main.zip`. En Windows: `Invoke-WebRequest <url> -OutFile <zip>` y luego `Expand-Archive`. En macOS y Linux: `curl -L -o <zip> <url>` y luego `unzip`.
 
 2. **Elige dónde instalarla.** Por defecto, para el usuario (en todos sus proyectos):
    - macOS / Linux: `~/.claude/skills/analisis/`
