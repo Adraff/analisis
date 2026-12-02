@@ -21,14 +21,16 @@ Idea recibida: $ARGUMENTS
 ## Paso 0 — Brief (sin agentes)
 
 1. Si `$ARGUMENTS` está vacío, pide la idea en una línea y detente.
-2. Si empieza con `rapido`, activa el **modo rápido** (ver abajo) y quita esa palabra de la idea.
+2. Si empieza con `rapido` o `rápido`, activa el **modo rápido** (ver abajo) y quita esa palabra de la idea.
 3. Redacta un brief interpretando la idea. Rellena lo que falte con el supuesto más razonable para un proyecto típico de ese tipo; NO interrogues al usuario.
    - Solo si la idea es tan ambigua que dos interpretaciones darían proyectos totalmente distintos, haz **una** pregunta (máximo 3 opciones) y espera.
-4. Crea la carpeta de trabajo `.analisis/<slug>/` en el directorio actual (`<slug>` = 2-4 palabras en kebab-case) y guarda `brief.md` con este formato:
+4. **Detecta si es un proyecto nuevo o una ampliación (*brownfield*):** si el directorio actual ya contiene código fuente relevante y el usuario hace referencia a su proyecto actual ("agregarle a mi app", "en este repo"), inspecciona brevemente su stack y estructura (por ejemplo `package.json`, `pyproject.toml` o árbol principal) y resúmelo en `Contexto del repo actual`. Si es una idea nueva independiente, pon `"ninguno"`.
+5. Crea la carpeta de trabajo `.analisis/<slug>/` en el directorio actual (`<slug>` = 2-4 palabras en kebab-case). Si no existe `.analisis/.gitignore`, créalo con `*` para evitar que estos borradores se suban por accidente a un repositorio Git. Guarda `brief.md` con este formato:
 
 ```markdown
 # <Nombre tentativo>
 Idea original: <texto literal del usuario>
+Tipo de proyecto: <uso personal | open source | producto comercial | aprender/portfolio> [supuesto si no se indicó]
 Problema: <1 frase>
 Usuario objetivo: <1 frase>
 Funcionalidad núcleo: <3-5 viñetas>
@@ -36,11 +38,12 @@ Funcionalidad núcleo: <3-5 viñetas>
 Supuestos: <viñetas; cada una marcada [supuesto]>
 Referencias del usuario: <links, videos o documentos que el usuario mencionó, o "ninguna">
 Plataforma base: <plataforma que el proyecto extiende (Claude Code, VS Code, Chrome, Figma, Discord, etc.), o "ninguna">
-Capacidades de la plataforma: <ver punto 5, o "no aplica">
+Capacidades de la plataforma: <ver punto 6, o "no aplica">
+Contexto del repo actual: <stack y estructura breve si extiende el proyecto actual, o "ninguno">
 ```
 
-5. **Si el proyecto extiende una plataforma**, sobre todo aquella en la que estás corriendo (por ejemplo Claude Code), revisa antes de lanzar agentes **tus propias herramientas y skills disponibles**: su documentación, sus tipos y sus guías de extensión (plugins, mods, hooks, extensiones). Los subagentes no ven lo que tú tienes cargado y la web suele ir atrasada respecto de la versión actual. Anota en "Capacidades de la plataforma" lo relevante, con una línea cada cosa y su fuente (por ejemplo: "los mods pueden reescribir el prompt al enviarlo — skill plugin-authoring").
-6. **Si el usuario dio referencias** (links, videos, repositorios), revísalas tú o pásalas a los agentes que corresponda. Un video se lee por su transcripción, solo en el tramo que el usuario indicó.
+6. **Si el proyecto extiende una plataforma**, sobre todo aquella en la que estás corriendo (por ejemplo Claude Code), revisa antes de lanzar agentes **tus propias herramientas y skills disponibles**: su documentación, sus tipos y sus guías de extensión (plugins, mods, hooks, extensiones). Los subagentes no ven lo que tú tienes cargado y la web suele ir atrasada respecto de la versión actual. Anota en "Capacidades de la plataforma" lo relevante, con una línea cada cosa y su fuente (por ejemplo: "los mods pueden reescribir el prompt al enviarlo — skill plugin-authoring").
+7. **Si el usuario dio referencias** (links, videos, repositorios), revísalas tú o pásalas a los agentes que corresponda. Un video se lee por su transcripción, solo en el tramo que el usuario indicó.
 
 No muestres el brief al usuario; sus supuestos aparecerán al final en la síntesis.
 
@@ -57,7 +60,7 @@ Eres el agente <ROL> de un análisis de proyecto.
 <solo oleada 2:> 3. Hallazgos de la oleada 1 (resúmenes):
 <pegar resúmenes de investigador y valor>
    El detalle completo está en <ruta>/.analisis/<slug>/investigador.md y valor.md si lo necesitas.
-Escribe tu informe completo en <ruta>/.analisis/<slug>/<archivo>.md
+Escribe tu informe completo en <ruta>/.analisis/<slug>/<archivo>.md (incluye al final una sección "## Fuentes consultadas" con las URLs reales que visitaste).
 Tu respuesta final debe ser SOLO el bloque RESUMEN en el formato exacto de tus instrucciones. Nada más.
 ```
 
@@ -71,9 +74,9 @@ Tu respuesta final debe ser SOLO el bloque RESUMEN en el formato exacto de tus i
 
 La oleada 2 empieza cuando termina la 1, porque el Arquitecto y Viabilidad deben construir sobre lo que encontró el Investigador en vez de reinventarlo.
 
-**Control de búsqueda:** cada RESUMEN termina con `Búsquedas: <n>`. Los mínimos son Investigador 6, Valor 3, Viabilidad 3, Arquitecto 3 y Abogado del diablo 2. Si un agente quedó por debajo de su mínimo:
-- Si puedes continuar a ese mismo agente (por ejemplo con SendMessage), pídele **una vez** que complete las búsquedas que faltan y te devuelva el RESUMEN corregido. No lances un agente nuevo para esto.
-- Si no puedes, o si sigue por debajo del mínimo, trata todo su resumen como `[supuesto]` y baja la confianza del veredicto.
+**Control de búsqueda y fuentes:** cada RESUMEN termina con `Búsquedas: <n>`, y el informe de detalle incluye `## Fuentes consultadas` con las URLs reales verificadas. Los mínimos son Investigador 6, Valor 3, Viabilidad 3, Arquitecto 3 y Abogado del diablo 2. Si un agente quedó por debajo de su mínimo (o reporta búsquedas pero no cita links verificables en su resumen cuando corresponde):
+- Si puedes continuar a ese mismo agente (por ejemplo con SendMessage), pídele **una vez** que complete las búsquedas que faltan, actualice las fuentes y te devuelva el RESUMEN corregido. No lances un agente nuevo para esto.
+- Si no puedes, o si sigue por debajo del mínimo, trata todo su resumen como `[supuesto]` y baja la confianza del veredicto (reflejándolo en la síntesis).
 
 **Si no tienes herramienta de subagentes:** ejecuta tú mismo cada rol en orden, leyendo su archivo de instrucciones, y guarda solo el RESUMEN de cada uno (sin informe de detalle).
 
@@ -81,7 +84,9 @@ La oleada 2 empieza cuando termina la 1, porque el Arquitecto y Viabilidad deben
 
 Para descartar o confirmar ideas en poco tiempo y por menos de la mitad de los tokens: **2 agentes en vez de 5**. Úsalo cuando la pregunta sea "¿vale la pena?" y no "¿cómo lo construyo?".
 
-Una sola oleada en paralelo: **Investigador** + **Viabilidad**; se omiten Valor, Arquitecto y Abogado del diablo. No se crean más archivos que el brief y los dos informes. Si el usuario después pide "análisis completo", reutiliza el brief y el informe del Investigador y lanza solo los agentes que faltan. A Viabilidad indícale en el prompt: "Modo rápido: no hay hallazgos del Investigador; haz tu propia búsqueda breve si la necesitas." En la síntesis, las secciones sin datos se omiten y al final se ofrece "análisis completo".
+Una sola oleada en paralelo: **Investigador** + **Viabilidad**; se omiten Valor, Arquitecto y Abogado del diablo. No se crean más archivos que el brief y los dos informes. A Viabilidad indícale en el prompt: "Modo rápido: no hay hallazgos del Investigador; haz tu propia búsqueda breve si la necesitas." En la síntesis, las secciones sin datos se omiten y al final se ofrece "análisis completo".
+
+Si el usuario después pide **"análisis completo"**: reutiliza el brief y el informe del Investigador, lanza primero **Valor** (lo que faltó de la oleada 1) y después ejecuta la **oleada 2 completa** (relanzando **Viabilidad** ya con los hallazgos de Investigador y Valor + **Arquitecto** + **Abogado del diablo**) para que todos los resultados sean coherentes entre sí.
 
 ## Paso 2 — Síntesis (la haces tú)
 
@@ -89,9 +94,7 @@ Lee `references/sintesis.md` y sigue sus reglas: resuelve las contradicciones en
 
 ## Paso 3 — Seguimiento (bajo demanda)
 
-Después de la síntesis el usuario puede:
-
-Las respuestas de seguimiento usan el mismo estilo que la síntesis: directas, en lenguaje simple y sin narrar el proceso.
+Las respuestas de seguimiento usan el mismo estilo que la síntesis: directas, en lenguaje simple y sin narrar el proceso. Después de la síntesis el usuario puede:
 
 - **Profundizar en un tema** ("profundiza en los riesgos", "¿por qué esa tecnología?"): abre solo el archivo de detalle relevante y responde de forma breve. Lanza un agente nuevo solo si el detalle no alcanza.
 - **Cambiar un supuesto** ("¿y si fuera web en vez de escritorio?"): actualiza el brief y vuelve a lanzar solo los agentes afectados (normalmente Arquitecto + Viabilidad, y Abogado del diablo si cambia el riesgo). Después rehace la síntesis.

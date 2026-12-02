@@ -11,7 +11,8 @@ Pregunta en **una sola línea** dónde crear el proyecto. Por defecto, en una ca
 1. **`CLAUDE.md`** (máximo ~60 líneas): qué es el proyecto (en 2 frases), el stack, la arquitectura (de 3 a 5 líneas), las decisiones clave, qué queda fuera del MVP y los comandos de build y test cuando se conozcan. Así cualquier sesión futura arranca con el contexto cargado.
 2. **`docs/decisiones/ADR-00N-<titulo>.md`:** un archivo por cada decisión del Arquitecto, con el formato *Contexto · Decisión · Alternativas descartadas · Consecuencias*.
 3. **`BACKLOG.md`:** las tareas del MVP ordenadas, cada una con una casilla `- [ ]` y un tamaño (S/M/L). La primera tarea es validar el supuesto más peligroso. Agrupa las tareas en hitos: *Hito 0: validar* → *Hito 1: núcleo* → *Hito 2: MVP usable*.
-4. **El esqueleto del proyecto**, solo si el usuario confirma: inicializa el stack elegido con su herramienta oficial (por ejemplo `npm create vite@latest`) en lugar de escribir el boilerplate a mano. Instala únicamente las librerías clave del análisis.
+4. **`.gitignore`:** si creas o actualizas `.gitignore` en el proyecto, asegúrate de incluir `.analisis/` para no subir borradores de análisis al repositorio.
+5. **El esqueleto del proyecto**, solo si el usuario confirma: comprueba primero que el runtime necesario esté instalado (por ejemplo `node`, `python`, `uv`) y, si lo está, inicializa el stack elegido con su herramienta oficial (por ejemplo `npm create vite@latest`) en lugar de escribir el boilerplate a mano. Instala únicamente las librerías clave del análisis. Si falta el runtime, avísalo en una línea sin instalar programas sin permiso.
 
 ## Al terminar
 

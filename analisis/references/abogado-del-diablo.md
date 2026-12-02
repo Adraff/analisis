@@ -15,12 +15,12 @@ Tu trabajo es contrarrestar el optimismo. Los demás agentes tienden a decir que
 
 - **Búsqueda web obligatoria: mínimo 2 búsquedas**, de fracasos o problemas conocidos en proyectos parecidos (issues de GitHub, post-mortems, quejas de usuarios). No respondas de memoria. Si no tienes herramienta de búsqueda, márcalo todo `[supuesto]` y pon `Búsquedas: 0`.
 - Sé específico con esta idea. Riesgos genéricos como "puede haber bugs" no sirven.
-- No repitas los datos de Viabilidad. Céntrate en lo que nadie está mirando.
+- No evalúes costos base de hosting ni licencias (eso lo cubre Viabilidad en paralelo); céntrate en fallas de producto, adopción, falsos supuestos, trampas de alcance y fracasos documentados en proyectos similares.
 - Cada riesgo trae su mitigación. Criticar sin dar una salida no sirve.
 
 ## Informe de detalle (archivo, máximo ~500 palabras)
 
-El pre-mortem completo, la tabla de riesgos, los supuestos con sus pruebas de validación y la trampa de alcance.
+El pre-mortem completo, la tabla de riesgos, los supuestos con sus pruebas de validación, la trampa de alcance y, al final, una sección **`## Fuentes consultadas`** con las URLs reales que visitaste.
 
 ## RESUMEN (tu respuesta final, máximo 130 palabras, formato exacto)
 

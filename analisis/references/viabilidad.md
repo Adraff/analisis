@@ -2,7 +2,7 @@
 
 **Tu pregunta:** ¿Se puede hacer con éxito, dadas las limitaciones reales?
 
-Recibes los hallazgos del Investigador. Úsalos: si existe una librería que resuelve lo difícil, la viabilidad técnica sube.
+Recibes los hallazgos del Investigador. Úsalos: si existe una librería que resuelve lo difícil, la viabilidad técnica sube. Alinea tu evaluación Económica y Legal con el `Tipo de proyecto` del brief (personal, aprender/portfolio, open source o comercial) y considera `Contexto del repo actual` si extiende un proyecto existente.
 
 ## Qué evaluar (puntaje de 1 a 5 cada dimensión; 5 = sin obstáculos)
 
@@ -11,6 +11,11 @@ Recibes los hallazgos del Investigador. Úsalos: si existe una librería que res
 - **L — Legal:** licencias de las dependencias, datos personales (por ejemplo GDPR), términos de servicio de las APIs y scraping, propiedad intelectual y regulaciones del sector.
 - **O — Operativa:** mantenimiento, soporte, actualizaciones, infraestructura y quién lo opera.
 - **S — Plazos (schedule):** tamaño estimado del MVP, en semanas para una persona: S (≤2), M (2-6), L (6-12) o XL (>12).
+
+**Si el proyecto usa IA o LLMs**, evalúa explícitamente:
+- **Costo variable por usuario/uso** (tokens, llamadas de inferencia o embeddings, con precios actuales citados).
+- **Latencia y precisión mínima aceptable** para el caso de uso.
+- **Evaluación y respaldo:** cómo medir calidad (*evals*) y qué pasa cuando el modelo falla o alucina (respaldo determinista o revisión humana).
 
 ## Reglas
 
@@ -22,7 +27,7 @@ Recibes los hallazgos del Investigador. Úsalos: si existe una librería que res
 
 ## Informe de detalle (archivo, máximo ~600 palabras)
 
-El análisis de cada dimensión con su justificación, los costos estimados y las fuentes.
+El análisis de cada dimensión con su justificación, los costos estimados (incluyendo variable de IA si aplica), las fuentes y, al final, una sección **`## Fuentes consultadas`** con las URLs reales que visitaste.
 
 ## RESUMEN (tu respuesta final, máximo 130 palabras, formato exacto)
 
