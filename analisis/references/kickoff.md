@@ -8,7 +8,10 @@ Pregunta en **una sola línea** dónde crear el proyecto. Por defecto, en una ca
 
 ## Qué crear
 
-1. **`CLAUDE.md`** (máximo ~60 líneas): qué es el proyecto (en 2 frases), el stack, la arquitectura (de 3 a 5 líneas), las decisiones clave, qué queda fuera del MVP y los comandos de build y test cuando se conozcan. Así cualquier sesión futura arranca con el contexto cargado.
+1. **Archivo de contexto del proyecto** (máximo ~60 líneas): qué es el proyecto (en 2 frases), el stack, la arquitectura (de 3 a 5 líneas), las decisiones clave, qué queda fuera del MVP y los comandos de build y test cuando se conozcan. Así cualquier sesión futura arranca con el contexto cargado:
+   - En **Claude Code:** crea `CLAUDE.md`.
+   - En **Google Antigravity** (u otros agentes compatibles con el estándar): crea `AGENTS.md`.
+   - Si el usuario trabaja con ambos entornos, crea `AGENTS.md` y replica o enlaza el contexto en `CLAUDE.md`.
 2. **`docs/decisiones/ADR-00N-<titulo>.md`:** un archivo por cada decisión del Arquitecto, con el formato *Contexto · Decisión · Alternativas descartadas · Consecuencias*.
 3. **`BACKLOG.md`:** las tareas del MVP ordenadas, cada una con una casilla `- [ ]` y un tamaño (S/M/L). La primera tarea es validar el supuesto más peligroso. Agrupa las tareas en hitos: *Hito 0: validar* → *Hito 1: núcleo* → *Hito 2: MVP usable*.
 4. **`.gitignore`:** si creas o actualizas `.gitignore` en el proyecto, asegúrate de incluir `.analisis/` para no subir borradores de análisis al repositorio.

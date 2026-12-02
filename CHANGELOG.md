@@ -2,6 +2,32 @@
 
 Todas las versiones de la skill `/analisis`. Cada una se publica también como release en GitHub.
 
+## [1.1.0] — 2026-12-02
+
+### Soporte para Google Antigravity (multi-agente)
+- La misma carpeta `analisis/` ahora funciona de forma nativa tanto en **Claude Code** como en **Google Antigravity** (y agentes compatibles con `~/.agents/skills/`).
+- Despacho de subagentes adaptado por plataforma: `Agent`/`Task` (modelo intermedio) + `SendMessage` en Claude Code; `invoke_subagent` con `TypeName: "self"` (con acceso a `search_web` y `write_file`), `Model: "flash"`, `Workspace: "inherit"` y `send_message` en Antigravity.
+- Invocación flexible: funciona con `$ARGUMENTS` en Claude Code y con el texto directo del mensaje en Antigravity.
+- `kickoff` genera `CLAUDE.md` en Claude Code, `AGENTS.md` en Antigravity, o ambos si trabajas en los dos entornos.
+- Paso 0.6 ampliado para revisar las skills internas de Antigravity (`antigravity-guide`, `agy-customizations`, `plugin`, `mcp-app-development`) cuando la idea extiende la plataforma.
+- Seguimiento visual opcional en plataformas con artefactos o UI interactiva (diagramas de arquitectura o mockups bajo demanda).
+- `README.md` actualizado con instalación guiada para Claude Code, Antigravity o ambos a la vez.
+
+### Correcciones
+- **Transición modo rápido → análisis completo:** al escalar a análisis completo ahora se lanza `Valor` primero y se actualiza la oleada 2 completa (relanzando `Viabilidad` con los hallazgos de `Investigador` y `Valor` junto a `Arquitecto` y `Abogado del diablo`).
+- **Abogado del diablo en paralelo:** se reemplazó la regla incompatible *"No repitas los datos de Viabilidad"* por una división clara de foco respecto de `Viabilidad`.
+- **Tipo de proyecto consistente:** se añadió `Tipo de proyecto` (`uso personal | open source | producto comercial | aprender/portfolio`) en `brief.md` para que todos los especialistas evalúen licencias, valor y economía bajo la misma premisa.
+- **Protección de repositorios Git:** la skill crea automáticamente `.analisis/.gitignore` con `*` y `kickoff` agrega `.analisis/` al `.gitignore` del proyecto.
+- **Longitud y confianza en la síntesis:** se ajustó el rango objetivo a 400–650 palabras y se definió cómo reflejar explícitamente una baja confianza cuando faltan búsquedas verificadas.
+- Corregida la redacción del encabezado en Paso 3 de `SKILL.md`.
+
+### Mejoras
+- **Verificación real de fuentes:** cada informe de detalle debe incluir al final una sección `## Fuentes consultadas` con las URLs reales visitadas.
+- **Soporte *brownfield*:** si el directorio actual ya contiene código fuente y la idea extiende ese proyecto, el Paso 0 registra `Contexto del repo actual` en `brief.md` para que Investigador, Viabilidad y Arquitecto trabajen sobre el stack existente.
+- **Checklist para proyectos con IA/LLMs:** `Viabilidad` y `Arquitecto` evalúan explícitamente costos variables por usuario (tokens/inferencia), latencia, precisión mínima aceptable y estrategia de evaluación (*evals*) o respaldo determinista.
+- **Matiz para aprendizaje/portfolio:** si ya existe una alternativa pero el objetivo es aprender, el veredicto recomienda qué usar hoy y en qué enfocar el MVP formativo.
+- **Verificación de runtimes en `kickoff`:** comprueba que las herramientas (`node`, `python`, `uv`, etc.) estén disponibles antes de inicializar el esqueleto del proyecto.
+
 ## [1.0.2] — 2026-11-27
 
 ### Instalación a prueba de todo
